@@ -1,0 +1,36 @@
+# Shell-executor runner for the MLSecOps CTF stand.
+# Jobs run INSIDE this container (no docker.sock): shared /builds across projects.
+# Base = python:3.11 (bookworm) + train deps (mlflow 2.8.1 stack) + gitlab-runner binary.
+# Entrypoint starts as root (read 0400 secrets, fix /builds 1777), then setpriv → 999.
+# Compose: cap_drop ALL + cap_add SETUID,SETGID,CHOWN,FOWNER,DAC_OVERRIDE; no-new-privileges.
+# Root PAT: Compose secret → entrypoint env → GITLAB_ROOT_TOKEN (not in config.toml).
+# Base from Harbor (stand VMs / CI must not depend on docker.io).
+FROM registry.ctflab.local/mlops-stand/python:3.11-slim
+
+USER root
+COPY requirements.train.txt /tmp/requirements.train.txt
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+         curl ca-certificates git bash libgomp1 util-linux \
+    && curl -L --output /usr/local/bin/gitlab-runner \
+         https://gitlab-runner-downloads.s3.amazonaws.com/v16.10.1/binaries/gitlab-runner-linux-amd64 \
+    && chmod 755 /usr/local/bin/gitlab-runner \
+    && pip3 install --no-cache-dir -r /tmp/requirements.train.txt \
+    && rm -f /tmp/requirements.train.txt \
+    && groupadd --gid 999 gitlab-runner \
+    && useradd --uid 999 --gid 999 --comment 'GitLab Runner' \
+         --create-home gitlab-runner --shell /bin/bash \
+    && rm -f /home/gitlab-runner/.bash_logout \
+    && printf '' > /home/gitlab-runner/.bash_logout \
+    && chown -R gitlab-runner:gitlab-runner /home/gitlab-runner \
+    && mkdir -p /builds/cache /etc/gitlab-runner \
+    && chown -R gitlab-runner:gitlab-runner /builds /etc/gitlab-runner \
+    && chmod 1777 /builds /builds/cache \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY runner-entrypoint.sh /usr/local/bin/mlsecops-runner-entrypoint.sh
+RUN chmod 755 /usr/local/bin/mlsecops-runner-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/mlsecops-runner-entrypoint.sh"]
+# --config required after setpriv (user-mode would otherwise look under $HOME).
+CMD ["run", "--config", "/etc/gitlab-runner/config.toml", "--working-directory=/home/gitlab-runner"]

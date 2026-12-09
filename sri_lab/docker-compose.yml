@@ -1,0 +1,190 @@
+name: sri-portal
+
+x-svc: &svc
+  image: ${REGISTRY_IMAGE:-nii-portal}/backend:${IMAGE_TAG:-latest}
+  build:
+    context: ./backend
+    args:
+      CACHEBUST: "${CACHEBUST:-1}"
+  platform: linux/amd64
+  restart: unless-stopped
+  init: true
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  tmpfs: ["/tmp"]
+  mem_limit: 512m
+  pids_limit: 256
+  networks: [backend]
+
+services:
+  env-init:
+    <<: *svc
+    container_name: nii-env-init
+    restart: "no"
+    user: "0:0"
+    cap_add: ["CHOWN", "FOWNER"]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cp /app/generated.env /secrets/generated.env
+        chmod 444 /secrets/generated.env
+        chmod 777 /logs/auth /logs/results /logs/notifications /logs/gateway
+    volumes:
+      - env-secrets:/secrets
+      - ./backend/services/auth/logs:/logs/auth
+      - ./backend/services/results/logs:/logs/results
+      - ./backend/services/notifications/logs:/logs/notifications
+      - ./backend/services/gateway/logs:/logs/gateway
+
+  mongo:
+    image: registry.ctflab.local/ctffinal122026/mongo:7
+    container_name: nii-mongo
+    restart: unless-stopped
+    networks: [backend]
+    depends_on:
+      env-init: {condition: service_completed_successfully}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$${MONGO_PASSWORD:-}" ] && [ -f /secrets/generated.env ]; then
+          . /secrets/generated.env
+        fi
+        export MONGO_INITDB_ROOT_PASSWORD="$${MONGO_PASSWORD}"
+        exec docker-entrypoint.sh mongod
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_USER:-root}"
+      MONGO_PASSWORD: "${MONGO_PASSWORD:-}"
+      MONGO_INITDB_DATABASE: "${MONGO_DB:-nii}"
+    volumes:
+      - mongo-data:/data/db
+      - env-secrets:/secrets:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  auth:
+    <<: *svc
+    container_name: nii-auth
+    hostname: nii-auth
+    command: ["/app/auth"]
+    environment:
+      LISTEN_ADDR: ":50052"
+      LOG_DIR: "/app/logs"
+      JWT_SECRET: "${JWT_SECRET:-}"
+      MONGO_USER: "${MONGO_USER:-root}"
+      MONGO_PASSWORD: "${MONGO_PASSWORD:-}"
+      MONGO_DB: "${MONGO_DB:-nii}"
+    volumes:
+      - ./backend/services/auth/logs:/app/logs
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50052"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+  results:
+    <<: *svc
+    container_name: nii-results
+    hostname: nii-results
+    command: ["/app/results"]
+    environment:
+      LISTEN_ADDR: ":50053"
+      LOG_DIR: "/app/logs"
+      MONGO_USER: "${MONGO_USER:-root}"
+      MONGO_PASSWORD: "${MONGO_PASSWORD:-}"
+      MONGO_DB: "${MONGO_DB:-nii}"
+      NOTIFICATIONS_ADDR: "notifications:50054"
+    volumes:
+      - ./backend/services/results/logs:/app/logs
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50053"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+  notifications:
+    <<: *svc
+    container_name: nii-notifications
+    hostname: nii-notifications
+    command: ["/app/notifications"]
+    environment:
+      LISTEN_ADDR: ":50054"
+      LOG_DIR: "/app/logs"
+      MONGO_USER: "${MONGO_USER:-root}"
+      MONGO_PASSWORD: "${MONGO_PASSWORD:-}"
+      MONGO_DB: "${MONGO_DB:-nii}"
+    volumes:
+      - ./backend/services/notifications/logs:/app/logs
+    depends_on:
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50054"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+  gateway:
+    <<: *svc
+    container_name: nii-gateway
+    hostname: nii-gateway
+    command: ["/app/gateway"]
+    environment:
+      LISTEN_ADDR: ":50051"
+      LOG_DIR: "/app/logs"
+      AUTH_ADDR: "auth:50052"
+      RESULTS_ADDR: "results:50053"
+      NOTIFICATIONS_ADDR: "notifications:50054"
+    volumes:
+      - ./backend/services/gateway/logs:/app/logs
+    ports:
+      - "${GATEWAY_PORT:-50051}:50051"
+    networks: [backend, edge]
+    depends_on:
+      auth: {condition: service_healthy}
+      results: {condition: service_healthy}
+      notifications: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50051"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+    image: ${REGISTRY_IMAGE:-nii-portal}/frontend:${IMAGE_TAG:-latest}
+    container_name: nii-frontend
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: ["/tmp", "/var/cache/nginx", "/var/run"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 128
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    networks: [backend, edge]
+    depends_on:
+      gateway: {condition: service_healthy}
+
+networks:
+  backend:
+    internal: true
+  edge: {}
+
+volumes:
+  mongo-data: {}
+  env-secrets: {}

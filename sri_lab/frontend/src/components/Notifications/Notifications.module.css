@@ -1,0 +1,226 @@
+.notificationsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+}
+
+.notificationsHeaderContainer {
+  padding: 20px 0px;
+}
+
+.notificationsPanel {
+  display: flex;
+  width: 100%;
+  margin: 0 auto;
+  justify-content: center;
+  gap: 32px;
+}
+
+.currentNotifications {
+  flex: 1;
+}
+
+.notificationHeaderContainer {
+  margin: 0 auto;
+  padding: 20px 0px;
+}
+
+.currentNotificationsHeader {
+  border-bottom: 2px solid var(--color-black);
+  padding: 10px 0px;
+}
+
+.notificationFilterOption {
+  font-family: "Golos Text";
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-grey);
+
+  padding: 10px 0px;
+  margin-right: 20px;
+  border-bottom: 2px solid transparent;
+}
+
+.activeFilterOption {
+  border-bottom: 2px solid var(--color-red);
+  color: var(--color-black);
+}
+
+.newNotifications {
+  display: flex;
+  height: fit-content;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.newNotificationsHeader {
+  padding-top: 12px;
+}
+
+.submitButton {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--color-black);
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  width: 100%;
+  display: flex;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.buttonText {
+  color: var(--color-white);
+  font-family: "Golos Text", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.buttonArrow {
+  width: 20px;
+  height: 20px;
+  color: var(--color-white);
+  transform: rotate(90deg);
+}
+
+.labSubscriptionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reminderContainer {
+  display: flex;
+  gap: 2px;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: "Golos Text", sans-serif, system-ui;
+}
+
+.innerContainerTitle {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.readIndicator {
+  margin: 2px;
+  width: 10px;
+  height: 10px;
+  background-color: transparent;
+}
+
+.readIndicatorVisible {
+  background-color: var(--color-red);
+}
+
+.innerContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.firstLineText {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.markReadButton {
+  margin-left: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 6px 12px;
+  font-family: "Golos Text", sans-serif, system-ui;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.markReadButton:hover {
+  background-color: rgb(32, 30, 29, 0.07);
+}
+
+.reminderText {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-red);
+}
+
+.subContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0px;
+  border-bottom: 1px solid var(--color-grey);
+}
+
+.subLabName {
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+.subLabName:hover {
+  text-decoration: underline;
+}
+
+.subTopic {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.buttonsContainer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.itemKind {
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.itemCreatedAt {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.itemLastString {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.notificationFilterOptionText {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.labSmalHeader {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-black);
+}

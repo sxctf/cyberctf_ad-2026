@@ -1,0 +1,15 @@
+.leftSectionHeaderTextContainer {
+}
+.boldGolosText {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.smallThinText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}

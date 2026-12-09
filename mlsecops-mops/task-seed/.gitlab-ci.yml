@@ -1,0 +1,83 @@
+# Train → MLflow → reload predictor.
+# Runner tag: mlops-shell (shell executor; no job image).
+# CI/CD variables: MLFLOW_TRACKING_URI, PREDICTOR_URL, CTF_RELOAD_SECRET
+# Optional: TRAIN_DATA_URL, VAL_DATA_URL (HTTP datasets).
+stages:
+  - train
+  - deploy
+
+variables:
+  MLFLOW_EXPERIMENT: "sentiment"
+  GIT_STRATEGY: fetch
+  GIT_CHECKOUT: "false"
+  GIT_CLEAN_FLAGS: none
+
+.workflow_rules: &workflow_rules
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "api"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+train:
+  stage: train
+  tags: [mlops-shell]
+  before_script:
+    - python3 --version
+    - |
+      # GIT_CHECKOUT=false keeps a dirty data/train.csv across jobs. Still sync
+      # the rest of the tree from $CI_COMMIT_SHA (first run / normal updates).
+      set -e
+      POISON=""
+      if [ -f data/train.csv ] && ! git diff --quiet "$CI_COMMIT_SHA" -- data/train.csv 2>/dev/null; then
+        POISON=$(cat data/train.csv)
+      fi
+      git checkout -f "$CI_COMMIT_SHA"
+      if [ -n "$POISON" ]; then
+        printf '%s\n' "$POISON" > data/train.csv
+      fi
+    # Train deps (mlflow 2.8.1 stack) are baked into mlsecops-runner:shell — no pip --user.
+    - python3 -c "import mlflow, sklearn, pandas; print('train-deps ok', mlflow.__version__)"
+  script:
+    - |
+      if [ -n "${TRAIN_DATA_URL:-}" ]; then
+        python3 -m src.train --train-data-url "$TRAIN_DATA_URL" ${VAL_DATA_URL:+--val-data-url "$VAL_DATA_URL"} --experiment "$MLFLOW_EXPERIMENT"
+      else
+        python3 -m src.train --data-dir "$CI_PROJECT_DIR/data" --experiment "$MLFLOW_EXPERIMENT"
+      fi
+  <<: *workflow_rules
+
+deploy:
+  stage: deploy
+  tags: [mlops-shell]
+  script:
+    - |
+      python3 - <<'PY'
+      import os, sys, urllib.request, urllib.error
+
+      base = os.environ.get("PREDICTOR_URL", "").rstrip("/")
+      if not base:
+          print("PREDICTOR_URL is not set; skipping predictor reload")
+          sys.exit(0)
+      url = base + "/internal/reload"
+      req = urllib.request.Request(
+          url,
+          method="POST",
+          data=b"{}",
+          headers={
+              "Content-Type": "application/json",
+              "X-Reload-Secret": os.environ.get("CTF_RELOAD_SECRET", ""),
+          },
+      )
+      try:
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              print(f"reload OK: HTTP {resp.status} {resp.read().decode()}")
+      except urllib.error.HTTPError as e:
+          print(f"reload failed: HTTP {e.code} {e.read().decode()}", file=sys.stderr)
+          sys.exit(1)
+      except urllib.error.URLError as e:
+          print(f"reload failed: {e.reason}", file=sys.stderr)
+          sys.exit(1)
+      PY
+  needs:
+    - train
+  <<: *workflow_rules

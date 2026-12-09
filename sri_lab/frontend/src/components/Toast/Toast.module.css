@@ -1,0 +1,41 @@
+.toastContainer {
+  display: flex;
+  width: fit-content;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-grey);
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toastContainerError {
+  display: flex;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-red);
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toastMessage {
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.toastButton {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.toastButton:hover {
+  border-color: var(--color-red);
+}

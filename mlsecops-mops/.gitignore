@@ -1,0 +1,12 @@
+wheels/
+wheels-train/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+ctf/stack/.env
+.env
+ctf/stack/stack-data/
+ctf/stack/secrets/
+.ctf_gitlab_root_token

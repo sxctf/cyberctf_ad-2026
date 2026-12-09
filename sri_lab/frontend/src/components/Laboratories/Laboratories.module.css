@@ -1,0 +1,339 @@
+.labContainer {
+  display: flex;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.labHeaderContainer {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--color-black);
+  padding: 20px 0px;
+}
+
+.labStatistic {
+  display: flex;
+  width: 100%;
+  max-width: 1170px;
+  padding: 10px 20px;
+  justify-content: space-between;
+
+  font-family: "Golos Text";
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-grey);
+}
+
+.labOptionsContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 1170px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.labOption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--color-grey);
+  padding: 16px;
+  box-sizing: border-box;
+  margin: -1px 0 0 -1px;
+  list-style: none;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.labOption:hover {
+  background-color: var(--color-hover);
+}
+
+.labItem {
+  list-style: disc;
+}
+
+.labId {
+  font-size: 12px;
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+}
+
+.scheduleButton {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 10px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-red);
+  transition:
+    background-color 0.3s ease,
+    border-top-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.scheduleButtonText {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.buttonArrow {
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.oneLabContainer {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 1080px;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.navigationBackContainer {
+  display: flex;
+  width: 100%;
+  max-width: 1170px;
+}
+
+.backButton {
+  display: flex;
+  gap: 10px;
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding-top: 20px;
+
+  color: var(--color-red);
+  font-size: 13px;
+  font-family: "Golos Text";
+  font-weight: 400;
+}
+
+.arrowBack {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-90deg);
+}
+
+.oneLabHeader {
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: 1170px;
+  padding: 20px 0px;
+  border-bottom: 2px solid var(--color-black);
+}
+
+.labDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.labId {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-border);
+}
+
+.labHeader {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 34px;
+  color: var(--color-black);
+}
+
+.labAddress {
+  font-family: "Golos Text";
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-grey);
+}
+
+.subHeader {
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: 1170px;
+  padding: 20px 0px;
+  border-bottom: 2px solid var(--color-black);
+}
+
+.subHeaderLeftPart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leftPartOptions {
+  padding: 0px 10px;
+}
+
+.subHeaderRightPart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.leftPartDescription {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.leftPartDescriptionText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+  color: rgb(32, 30, 29);
+}
+
+.calendarSection {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1170px;
+}
+
+.calendarFormContainer {
+  height: fit-content;
+  display: flex;
+  justify-content: flex-start;
+  min-width: 300px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formHeader {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.periodPickingContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.currentChoosenPeriodText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.resetButton {
+  color: var(--color-red);
+  text-decoration: underline;
+  text-align: left;
+  padding: 0px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.postText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+  margin: 0;
+}
+
+.calendarInstruction {
+  display: flex;
+  width: 100%;
+  gap: 40px;
+  padding: 20px 0px;
+}
+
+.calendarInstructionItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendarInstructionColor {
+  width: 16px;
+  height: 16px;
+}
+
+.booked {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(32, 30, 29, 0.16) 0px,
+    rgba(32, 30, 29, 0.16) 2px,
+    rgb(243, 242, 242) 2px,
+    rgb(243, 242, 242) 7px
+  );
+  border: 1px solid var(--color-border);
+}
+
+.yourBooking {
+  background-color: var(--color-black);
+}
+
+.choosenInterval {
+  background-color: var(--color-red);
+}
+
+.pastTime {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-grey);
+}
+
+.calendarInstructionText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-black);
+}
+
+.nothingText {
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-grey);
+
+  padding: 10px;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.labBuilding {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.labName {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-black);
+}

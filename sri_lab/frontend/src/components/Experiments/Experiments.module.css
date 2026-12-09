@@ -1,0 +1,86 @@
+.experminentsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+}
+
+.experimentsHeader {
+  display: flex;
+  min-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0px;
+}
+
+.myExpSection {
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+}
+
+.modePanel {
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+  gap: 20px;
+  padding: 10px 0px;
+  border-bottom: 2px solid var(--color-black);
+  cursor: pointer;
+}
+
+.modePanelOption {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-grey);
+
+  margin-right: 20px;
+  padding: 10px 0px;
+  border-bottom: 2px solid transparent;
+}
+
+.isModeActive {
+  border-bottom: 2px solid var(--color-red);
+  color: #000;
+}
+
+.filterSection {
+  display: flex;
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0px;
+}
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+}
+
+.searchButton {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: fit-content;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  background-color: var(--color-black);
+
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.searchIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-white);
+}

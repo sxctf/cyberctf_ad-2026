@@ -1,0 +1,85 @@
+.adminContainer {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+}
+
+.adminHeader {
+  display: flex;
+  min-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0px;
+}
+
+.adminHeaderTextContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.onlyForAdminText {
+  background-color: var(--color-black);
+  padding: 4px 8px;
+  width: fit-content;
+
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-white);
+  letter-spacing: 0.06em;
+}
+
+.modePanel {
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+  gap: 20px;
+  padding: 10px 0px;
+  border-bottom: 2px solid var(--color-black);
+  cursor: pointer;
+}
+
+.modePanelOption {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-grey);
+
+  margin-right: 20px;
+  padding: 10px 0px;
+  border-bottom: 2px solid transparent;
+}
+
+.isModeActive {
+  border-bottom: 2px solid var(--color-red);
+  color: #000;
+}
+
+.adminPageSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0px;
+}
+
+.inputLine {
+  display: flex;
+
+  gap: 20px;
+}
+
+.buttonContainer {
+  display: flex;
+  border-top: 2px solid var(--color-black);
+  padding: 10px 0px;
+}
+
+.adminPageFilterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

@@ -1,0 +1,148 @@
+name: r2d
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 1m
+    max-file: "3"
+
+x-app: &app
+  build:
+    context: ./backend
+    args:
+      CACHEBUST: "${CACHEBUST:-1}"
+  image: ${REGISTRY_IMAGE:-r2d}/app:${IMAGE_TAG:-latest}
+  restart: unless-stopped
+  networks:
+    - r2d
+  logging: *logging
+
+services:
+  oracle:
+    <<: *app
+    command: ["oracle", "--addr", ":9100"]
+    environment:
+      CHECKER_TOKEN: "${CHECKER_TOKEN:-}"
+      NONCE_SEED: "${NONCE_SEED:-}"
+      DARK_HEX: hex_q42_r-17
+      STATE_PATH: /data/oracle-state.json
+    ports:
+      - "${ORACLE_PORT:-9100}:9100"
+    volumes:
+      - oracle-data:/data
+    healthcheck:
+      test: ["CMD", "timeout", "2", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9100"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  radio:
+    <<: *app
+    command: ["radio", "--addr", ":9000"]
+    ports:
+      - "${RADIO_PORT:-9000}:9000"
+    healthcheck:
+      test: ["CMD", "timeout", "2", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  simulator:
+    <<: *app
+    command: ["simulator", "--oracle", "oracle:9100", "--period", "10"]
+    depends_on:
+      oracle:
+        condition: service_healthy
+
+  sitl-1:
+    build:
+      context: ./backend/docker/sitl
+    image: ${REGISTRY_IMAGE:-r2d}/sitl:${IMAGE_TAG:-latest}
+    environment:
+      MAV_OUT: agent-1
+    restart: unless-stopped
+    networks:
+      - r2d
+    logging: *logging
+    stop_grace_period: 10s
+
+  sitl-2:
+    image: ${REGISTRY_IMAGE:-r2d}/sitl:${IMAGE_TAG:-latest}
+    environment:
+      MAV_OUT: agent-2
+    restart: unless-stopped
+    networks:
+      - r2d
+    logging: *logging
+    stop_grace_period: 10s
+
+  agent-1:
+    <<: *app
+    command: ["agent", "--id", "1", "--sysid", "1", "--mav", ":14550", "--radio", "radio:9000", "--oracle", "oracle:9100"]
+    depends_on:
+      oracle:
+        condition: service_healthy
+      radio:
+        condition: service_healthy
+      sitl-1:
+        condition: service_started
+
+  agent-2:
+    <<: *app
+    command: ["agent", "--id", "2", "--sysid", "1", "--mav", ":14550", "--radio", "radio:9000", "--oracle", "oracle:9100"]
+    depends_on:
+      oracle:
+        condition: service_healthy
+      radio:
+        condition: service_healthy
+      sitl-2:
+        condition: service_started
+
+  telemetry-gw:
+    <<: *app
+    command: ["telemetry-gw", "--addr", ":8081", "--radio", "radio:9000"]
+    ports:
+      - "${TELEMETRY_PORT:-8081}:8081"
+    depends_on:
+      radio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+    image: ${REGISTRY_IMAGE:-r2d}/frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8099}:8080"
+    depends_on:
+      telemetry-gw:
+        condition: service_healthy
+    networks:
+      - r2d
+    logging: *logging
+
+  orchestrator:
+    <<: *app
+    command: ["orchestrator", "--id", "100", "--radio", "radio:9000"]
+    profiles: ["tools"]
+    restart: "no"
+    stdin_open: true
+    tty: true
+    depends_on:
+      radio:
+        condition: service_healthy
+
+volumes:
+  oracle-data:
+
+networks:
+  r2d:
+    driver: bridge

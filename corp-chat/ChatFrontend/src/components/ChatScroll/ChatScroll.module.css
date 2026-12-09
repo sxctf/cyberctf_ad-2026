@@ -1,0 +1,85 @@
+.chatScroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  justify-content: flex-start;
+  background-color: var(--color-black);
+  margin: 0px 6px 6px 6px;
+  border-radius: 18px;
+  padding: 4px;
+  min-height: 0;
+}
+
+.searchLine {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--color-grey-dark);
+  height: fit-content;
+  padding: 8px 0px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.searchInput {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-white);
+
+  outline: none;
+  padding: 0px 8px;
+}
+
+.search {
+  margin: 0px 8px;
+  width: 24px;
+  height: 24px;
+  color: var(--color-white);
+}
+
+.searchButton {
+  display: flex;
+  cursor: pointer;
+}
+
+.userChats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  min-height: 0;
+}
+
+.userChats::-webkit-scrollbar {
+  width: 6px;
+}
+
+.userChats::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.userChats::-webkit-scrollbar-thumb {
+  background-color: var(--color-grey-dark, #444);
+  border-radius: 10px;
+}
+
+.userChats::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-grey-light, #666);
+}
+
+.infoText {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.flipperWrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

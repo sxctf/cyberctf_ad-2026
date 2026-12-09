@@ -1,0 +1,63 @@
+name: basic-fin-tech
+
+services:
+  otp:
+    image: ${REGISTRY_IMAGE:-basic-fin-tech}/otp:${IMAGE_TAG:-latest}
+    build: ./otp
+    restart: unless-stopped
+    environment:
+      LISTEN: ":8081"
+      OTP_SECRET: ${OTP_SECRET:?OTP_SECRET is required}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 3s
+
+  api:
+    image: ${REGISTRY_IMAGE:-basic-fin-tech}/api:${IMAGE_TAG:-latest}
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      LISTEN: ":8080"
+      DB_PATH: /data/app.db
+      UPLOAD_DIR: /data/uploads
+      OTP_URL: http://otp:8081
+      OTP_SECRET: ${OTP_SECRET:?OTP_SECRET is required}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - fintech-data:/data
+    depends_on:
+      otp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  web:
+    image: ${REGISTRY_IMAGE:-basic-fin-tech}/web:${IMAGE_TAG:-latest}
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  token:
+    image: ${REGISTRY_IMAGE:-basic-fin-tech}/token:${IMAGE_TAG:-latest}
+    build: ./token-app
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8082:80"
+
+volumes:
+  fintech-data:

@@ -1,0 +1,9 @@
+# Optional local training image. Python 3.11; deps from PyPI (or bake via runner image).
+FROM registry.ctflab.local/mlops-stand/python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ src/
+COPY data/ data/
+ENV PYTHONPATH=/app
+CMD ["python", "-m", "src.train", "--data-dir", "/app/data"]

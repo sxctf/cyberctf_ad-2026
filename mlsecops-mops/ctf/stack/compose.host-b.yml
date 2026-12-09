@@ -1,0 +1,120 @@
+# Host B: gateway (flags) + infer (model) + shell runner + android_clinic.
+# Infer has no /data mount — pickle RCE there cannot read flags.db.
+name: mlsecops-b
+
+x-dns: &dns
+  dns: ["10.10.10.8"]
+
+networks:
+  net_public:
+    name: mlsecops-b-public
+  net_runner:
+    name: mlsecops-b-runner
+  # predictor ↔ infer only (runner/clinic cannot reach infer by name)
+  net_model:
+    name: mlsecops-b-model
+
+services:
+  # Model worker: MLflow load + label only. No flag volume / no setter secret.
+  infer:
+    image: "${PREDICTOR_IMAGE:-gitlab.ctflab.local:5035/sab/mlsecops-tournament/predictor}:${PREDICTOR_TAG:-1.0}"
+    hostname: "infer.${VM_B_FQDN}"
+    <<: *dns
+    command: ["uvicorn", "serve.infer:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    networks:
+      net_model:
+        aliases: ["infer"]
+    environment:
+      MLFLOW_TRACKING_URI: "http://${VM_A_FQDN}:5000"
+      MLFLOW_MODEL_STAGE: Production
+    secrets:
+      - ctf_reload_secret
+    restart: unless-stopped
+
+  # Public gateway: SQLite flags + C1; proxies predict/reload to infer.
+  predictor:
+    image: "${PREDICTOR_IMAGE:-gitlab.ctflab.local:5035/sab/mlsecops-tournament/predictor}:${PREDICTOR_TAG:-1.0}"
+    hostname: "predictor.${VM_B_FQDN}"
+    <<: *dns
+    command: ["uvicorn", "serve.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    networks:
+      net_public:
+        aliases: ["predictor", "predictor.${VM_B_FQDN}"]
+      net_runner:
+        aliases: ["predictor"]
+      net_model:
+        aliases: ["predictor"]
+    ports:
+      - "8000:8000"
+    environment:
+      INFER_URL: "http://infer:8000"
+      FLAG_DB_PATH: /data/flags.db
+    volumes:
+      - ./stack-data/predictor:/data
+    secrets:
+      - ctf_setter_secret
+      - ctf_reload_secret
+    depends_on:
+      - infer
+    restart: unless-stopped
+
+  # Business UI wrapper (does not modify predictor). Image built in tournament CI
+  # (Host B egress nft blocks docker.io/PyPI builds on the VM).
+  android_clinic:
+    image: "${CLINIC_IMAGE:-gitlab.ctflab.local:5035/sab/mlsecops-tournament/android_clinic}:${CLINIC_TAG:-1.0}"
+    hostname: "clinic.${VM_B_FQDN}"
+    <<: *dns
+    networks:
+      net_public:
+        aliases: ["clinic", "clinic.${VM_B_FQDN}"]
+    ports:
+      - "8080:8080"
+    environment:
+      PREDICTOR_URL: "http://predictor:8000"
+    depends_on:
+      - predictor
+    restart: unless-stopped
+
+  runner:
+    # Prebuilt stand image in Harbor (python3.11 + train deps + gitlab-runner).
+    # Predictor/clinic stay on GitLab tournament registry above.
+    image: "${RUNNER_IMAGE:-registry.ctflab.local/mlops-stand/mlsecops-runner:shell}"
+    hostname: "runner.${VM_B_FQDN}"
+    <<: *dns
+    # Start as root only to read 0400 Compose secrets + fix /builds, then
+    # entrypoint setpriv → uid 999 (caps cleared on uid change).
+    # DAC_OVERRIDE: entrypoint can chmod/chown bind-mount even if host left
+    # root/uctf-owned 0755 (shell jobs need uid 999 to mkdir /builds/<token>).
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - CHOWN
+      - FOWNER
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nproc: 4096
+      nofile: 8192
+    networks:
+      - net_runner
+    secrets:
+      - gitlab_root_token
+      - mlsecops_project_token
+    volumes:
+      - ./stack-data/runner:/etc/gitlab-runner
+      - ./stack-data/builds:/builds
+      - ./runner-entrypoint.sh:/usr/local/bin/mlsecops-runner-entrypoint.sh:ro
+    restart: unless-stopped
+
+secrets:
+  ctf_setter_secret:
+    file: ./secrets/ctf_setter_secret
+  ctf_reload_secret:
+    file: ./secrets/ctf_reload_secret
+  gitlab_root_token:
+    file: ./secrets/gitlab_root_token
+  mlsecops_project_token:
+    file: ./secrets/mlsecops_project_token

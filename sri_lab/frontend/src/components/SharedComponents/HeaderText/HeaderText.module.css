@@ -1,0 +1,20 @@
+.headerContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 20px 0px;
+}
+
+.headerText {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--color-black);
+}
+
+.headerSubText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--color-grey);
+}

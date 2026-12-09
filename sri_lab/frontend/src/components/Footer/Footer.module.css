@@ -1,0 +1,14 @@
+.footerContainer {
+  width: 70%;
+  min-width: 1080px;
+  margin: 20px auto;
+  border-top: 2px solid var(--color-black);
+}
+
+.footerText {
+  padding: 10px 0px;
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}

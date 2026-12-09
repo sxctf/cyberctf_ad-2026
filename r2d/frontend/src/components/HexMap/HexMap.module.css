@@ -1,0 +1,533 @@
+.svg {
+  width: min(100%, 980px);
+  height: auto;
+  max-height: 100%;
+  display: block;
+}
+
+.hex {
+  fill: #141416;
+  stroke: #232327;
+  stroke-width: 1;
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+.hexScanning {
+  fill: #15212a;
+  stroke: #3d7ea6;
+  stroke-dasharray: 6 5;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+.v-olive {
+  fill: #4d5a3c;
+  stroke: #60704a;
+}
+.v-moss {
+  fill: #4a5f49;
+  stroke: #5d7359;
+}
+.v-slate {
+  fill: #39434e;
+  stroke: #4a5560;
+}
+.v-rust {
+  fill: #5c4a3a;
+  stroke: #6f5a46;
+}
+.v-base {
+  fill: #333d47;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 8px rgba(195, 48, 39, 0.35));
+}
+
+.reveal {
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hexReveal 640ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes hexReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.revealRing {
+  fill: none;
+  stroke: #8fd4ff;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringOut 700ms ease-out forwards;
+}
+
+@keyframes ringOut {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.orbit {
+  fill: none;
+  stroke: rgba(108, 196, 255, 0.4);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 2.8s linear infinite;
+}
+
+.ringBg {
+  fill: none;
+  stroke: rgba(108, 196, 255, 0.18);
+  stroke-width: 2.5;
+}
+
+.ringFg {
+  fill: none;
+  stroke: #6cc4ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.countdown {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  fill: #8fd4ff;
+  text-anchor: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.drone {
+  filter: drop-shadow(0 0 6px rgba(102, 184, 232, 0.45));
+}
+
+.droneHalo {
+  fill: rgba(102, 184, 232, 0.16);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.droneBody {
+  fill: #66b8e8;
+}
+.droneRing {
+  fill: none;
+  stroke: #1b5d84;
+  stroke-width: 3.5;
+}
+.droneCore {
+  fill: #a8d8f2;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.viewport.grabbing {
+  cursor: grabbing;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ctrl {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: #1a1b1e;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.ctrl:hover {
+  border-color: #3a3b3f;
+}
+
+.hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #6f6f6c;
+  pointer-events: none;
+}
+
+.hex {
+  fill: #141416;
+  stroke: #232327;
+  stroke-width: 1;
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+.hexScanning {
+  fill: #15212a;
+  stroke: #3d7ea6;
+  stroke-dasharray: 6 5;
+  animation: march 1s linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
+.v-olive {
+  fill: #4d5a3c;
+  stroke: #60704a;
+}
+.v-moss {
+  fill: #4a5f49;
+  stroke: #5d7359;
+}
+.v-slate {
+  fill: #39434e;
+  stroke: #4a5560;
+}
+.v-rust {
+  fill: #5c4a3a;
+  stroke: #6f5a46;
+}
+.v-base {
+  fill: #333d47;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 8px rgba(195, 48, 39, 0.35));
+}
+
+.reveal {
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hexReveal 640ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes hexReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.revealRing {
+  fill: none;
+  stroke: #8fd4ff;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringOut 700ms ease-out forwards;
+}
+
+@keyframes ringOut {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.orbit {
+  fill: none;
+  stroke: rgba(108, 196, 255, 0.4);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 2.8s linear infinite;
+}
+
+.ringBg {
+  fill: none;
+  stroke: rgba(108, 196, 255, 0.18);
+  stroke-width: 2.5;
+}
+
+.ringFg {
+  fill: none;
+  stroke: #6cc4ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.countdown {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  fill: #8fd4ff;
+  text-anchor: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.drone {
+  filter: drop-shadow(0 0 6px rgba(102, 184, 232, 0.45));
+}
+
+.droneHalo {
+  fill: rgba(102, 184, 232, 0.16);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.droneBody {
+  fill: #66b8e8;
+}
+.droneRing {
+  fill: none;
+  stroke: #1b5d84;
+  stroke-width: 3.5;
+}
+.droneCore {
+  fill: #a8d8f2;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.noAnim .reveal {
+  animation: none;
+}
+.noAnim .revealRing {
+  display: none;
+}
+
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hexSvg {
+  position: absolute;
+  display: block;
+}
+
+.fxItem,
+.droneLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fxSvg {
+  position: absolute;
+  left: -45px;
+  top: -45px;
+  width: 90px;
+  height: 90px;
+  overflow: visible;
+}
+
+.droneSvg {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(102, 184, 232, 0.45));
+}
+
+.vBase {
+  fill: url(#baseGrad);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.baseGlow {
+  fill: url(#baseGlow);
+  stroke: none;
+  pointer-events: none;
+}
+
+.baseInner {
+  fill: none;
+  stroke: rgba(195, 48, 39, 0.55);
+  stroke-width: 1;
+}
+
+.basePing {
+  fill: none;
+  stroke: rgba(195, 48, 39, 0.5);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: basePing 2.4s ease-out infinite;
+}
+
+@keyframes basePing {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.baseSpin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: baseSpin 14s linear infinite;
+}
+
+@keyframes baseSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.baseRing {
+  fill: none;
+  stroke: rgba(195, 48, 39, 0.65);
+  stroke-width: 1.2;
+  stroke-dasharray: 10 6 2 6;
+}
+
+.baseCore {
+  fill: #e0564a;
+}
+
+.baseCoreHalo {
+  fill: rgba(195, 48, 39, 0.25);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: basePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes basePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.9;
+  }
+}
+
+.baseLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  fill: rgba(224, 86, 74, 0.85);
+  text-anchor: middle;
+}

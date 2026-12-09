@@ -1,0 +1,17 @@
+FROM registry.ctflab.local/ctffinal122026/alpine:3.20
+
+ARG TARGETARCH=amd64
+ARG GRPC_HEALTH_PROBE_VERSION=v0.4.34
+
+RUN set -eux; \
+    apk add --no-cache ca-certificates tzdata wget; \
+    wget -qO /usr/local/bin/grpc_health_probe \
+      "https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/${GRPC_HEALTH_PROBE_VERSION}/grpc_health_probe-linux-${TARGETARCH}"; \
+    chmod +x /usr/local/bin/grpc_health_probe; \
+    addgroup -S app; \
+    adduser -S -G app -H -s /sbin/nologin app
+
+WORKDIR /app
+USER app
+
+ENTRYPOINT ["/app/service"]

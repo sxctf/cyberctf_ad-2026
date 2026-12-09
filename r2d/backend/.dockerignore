@@ -1,0 +1,8 @@
+.git
+.gitignore
+bin
+logs
+web/node_modules
+web/dist
+*.log
+*.md

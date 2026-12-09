@@ -1,0 +1,297 @@
+.calendarContainer {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid #000;
+  padding: 20px 0px;
+  width: 70%;
+}
+
+.occupaitonHeader {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.instructionText {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.calendarInstruction {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  max-height: 70px;
+}
+
+.backForwardButtonContainer {
+  display: flex;
+
+}
+
+.chevron {
+  height: 16px;
+  width: 16px;
+  color: var(--color-border);
+}
+
+.backForwardButton {
+  font-display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  padding: 0px 8px;
+}
+
+.currentWeekText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  padding: 0px 8px;
+
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.calendarColors {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0px;
+
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-grey);
+}
+
+.colorContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+}
+
+.iconOccupied {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(32, 30, 29, 0.16) 0px,
+    rgba(32, 30, 29, 0.16) 2px,
+    rgb(243, 242, 242) 2px,
+    rgb(243, 242, 242) 7px
+  );
+  border: 1px solid var(--color-border);
+}
+
+.iconYour {
+  background-color: var(--color-black);
+}
+
+.iconChoosen {
+  background-color: var(--color-red);
+}
+
+.iconPast {
+  background-color: var(--color-background);
+}
+
+.calendar {
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--color-border);
+}
+
+.blankCell {
+  height: 52px;
+  border-bottom: 2px solid var(--color-black);
+}
+
+.timeCell {
+  height: 40px;
+  padding: 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.timeCellText {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-border);
+}
+
+.calendarDayTop {
+  display: flex;
+  flex-direction: column;
+  height: 52px;
+  min-width: 94px;
+  gap: 4px;
+  border-bottom: 2px solid var(--color-black);
+
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--color-black);
+}
+
+.calendarDay {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 96px;
+  min-width: 94px;
+
+  flex: 1;
+  border-left: 1px solid var(--color-border);
+}
+
+.calendarDayToday {
+  color: var(--color-red);
+  border-bottom: 2px solid var(--color-red);
+}
+
+.calendarDayText {
+  padding-left: 5px 5px 0px 0px;
+  padding-left: 5px;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.calendarDayNumber {
+  padding-left: 5px;
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 22px;
+
+}
+
+.calendarDayCell {
+  height: 40px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  flex: 1;
+  background-color: var(--color-white);
+
+  cursor: crosshair;
+}
+
+.calendarDayCell:hover {
+  background-color: rgb(255, 242, 239);
+}
+
+.calendarPastDayCell {
+  background-color: var(--color-background);
+
+}
+
+.calendarSelectedCell {
+  position: relative;
+}
+
+.calendarSelectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0 2.5%;
+  background-color: var(--color-red);
+  pointer-events: none;
+  padding-bottom: 40px;
+}
+
+.selectionLabel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: "IBMPlexMono";
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-white);
+  padding-top: 4px;
+}
+
+.calendarOccupiedByMe {
+  position: relative;
+}
+
+.calendarOccupiedByMe::after {
+  content: "";
+  position: absolute;
+  inset: 0 2.5%;
+  background-color: var(--color-black);
+  pointer-events: none;
+  padding: 40px;
+}
+
+.calendarOccupiedByOthers {
+  position: relative;
+}
+
+.calendarOccupiedByOthers::after {
+  content: "";
+  position: absolute;
+  inset: 0 2.5%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(32, 30, 29, 0.16) 0px,
+    rgba(32, 30, 29, 0.16) 2px,
+    rgb(243, 242, 242) 2px,
+    rgb(243, 242, 242) 7px
+  );
+}
+
+.bookingLabel {
+  position: absolute;
+  inset: 0 2.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: "Golos Text", sans-serif;
+  font-size: 10px;
+  text-align: center;
+  color: var(--color-white);
+  z-index: 2;
+}
+
+.bookingLabelTitle {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.bookingLabelTime {
+  font-family: "IBMPlexMono", monospace;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+
+}
+
+.bookingLabelTimeOther {
+  font-family: "IBMPlexMono", monospace;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: var(--color-black);
+}

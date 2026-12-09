@@ -1,0 +1,17 @@
+# Online build of the predictor image (CI job with internet access).
+# Unlike Dockerfile.serve this installs from PyPI — wheels/ are gitignored and
+# are not present in a CI checkout. Result is pushed to the tournament GitLab
+# registry (not Harbor); Host B only pulls it. Base python comes from Harbor.
+# Image runs as gateway (serve.main) or infer (serve.infer) via compose CMD.
+FROM registry.ctflab.local/mlops-stand/python:3.12-slim
+
+WORKDIR /app
+
+COPY serve/requirements.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY serve/ serve/
+
+ENV PYTHONPATH=/app
+EXPOSE 8000
+CMD ["uvicorn", "serve.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

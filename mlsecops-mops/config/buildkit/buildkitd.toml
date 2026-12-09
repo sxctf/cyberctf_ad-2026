@@ -1,0 +1,5 @@
+# Конфиг BuildKit: разрешить RUN --network=host при сборке.
+# Копировать в /etc/buildkit/buildkitd.toml (rootful) или ~/.config/buildkit/buildkitd.toml (rootless).
+# После изменения перезапустить builder/демон.
+
+insecure-entitlements = [ "network.host" ]

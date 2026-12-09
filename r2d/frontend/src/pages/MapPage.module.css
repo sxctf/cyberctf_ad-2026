@@ -1,0 +1,85 @@
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grow {
+  flex: 1;
+}
+
+.chip {
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #1a1b1e;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chipMono {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: #1a1b1e;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+.open .dot {
+  background: var(--color-ok);
+  box-shadow: 0 0 6px var(--color-ok);
+}
+.connecting .dot {
+  background: var(--color-warn);
+  box-shadow: 0 0 6px var(--color-warn);
+}
+.closed .dot {
+  background: var(--color-err);
+  box-shadow: 0 0 6px var(--color-err);
+}
+
+.mapWrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+@media (max-width: 900px) {
+  .body {
+    flex-direction: column;
+  }
+}

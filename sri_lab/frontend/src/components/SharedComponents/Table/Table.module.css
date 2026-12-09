@@ -1,0 +1,52 @@
+.table {
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tableHeadRow {
+  border-bottom: 2px solid var(--color-black);
+}
+
+.tableHeadCell {
+  text-align: left;
+  padding: 12px;
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--color-grey);
+  letter-spacing: 0.08em;
+}
+
+.tableBodyRow {
+  border-bottom: 1px solid var(--color-grey);
+  transition: background-color 0.3s ease;
+}
+
+.tableBodyRow:hover {
+  background-color: var(--color-hover);
+}
+
+.tableBodyCell {
+  word-break: break-word;
+
+  text-align: left;
+  padding: 12px;
+
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.nothingText {
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-grey);
+
+  padding: 10px;
+  margin: 0 auto;
+}

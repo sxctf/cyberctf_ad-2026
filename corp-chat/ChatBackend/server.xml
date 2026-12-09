@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+    <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+    <Listener className="org.apache.catalina.core.AprLifecycleListener" />
+    <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+    <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+    <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+    <Service name="Catalina">
+        <Connector port="8443"
+                   protocol="org.apache.coyote.http11.Http11NioProtocol"
+                   maxThreads="200"
+                   SSLEnabled="true"
+                   scheme="https"
+                   secure="true"
+                   maxSwallowSize="-1">
+
+            <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
+
+            <SSLHostConfig protocols="TLSv1.3,TLSv1.2"
+                           certificateVerification="required"
+                           truststoreFile="conf/certs/truststore.p12"
+                           truststorePassword="changeit"
+                           truststoreType="PKCS12">
+
+                <Certificate certificateKeystoreFile="conf/certs/keystore.p12"
+                             certificateKeystorePassword="changeit"
+                             certificateKeystoreType="PKCS12"
+                             type="RSA" />
+            </SSLHostConfig>
+        </Connector>
+
+        <Engine name="Catalina" defaultHost="localhost">
+            <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="false">
+                <Valve className="org.apache.catalina.valves.AccessLogValve"
+                       directory="logs"
+                       prefix="localhost_access_log"
+                       suffix=".txt"
+                       pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+            </Host>
+        </Engine>
+    </Service>
+</Server>
+

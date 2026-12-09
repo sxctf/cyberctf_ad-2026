@@ -1,0 +1,89 @@
+services:
+  ca-server:
+    image: ${REGISTRY_IMAGE:-corp-chat}/ca-server:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: CA/Dockerfile
+      network: host
+    container_name: corporate-ca-server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ca-data:/app/ca-data
+      - ./certs:/app/certs:ro
+      - /var/lib/ca-server/logs:/app/logs
+      - /var/lib/ca-server/ca-storage:/app/ca-storage
+    environment:
+      - TZ=Europe/Moscow
+      - CA_PORT=8000
+      - CA_SSL_KEYSTORE=/app/certs/keystore.p12
+      - CA_SSL_PASSWORD=changeit
+      - SERVER_NAME=${SERVER_NAME:-localhost}
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    networks:
+      - corporate-network
+
+  chat-frontend:
+    image: ${REGISTRY_IMAGE:-corp-chat}/frontend:${FRONTEND_TAG:-latest}
+    build:
+      context: ./ChatFrontend
+      dockerfile: Dockerfile
+      network: host
+      args:
+        SERVER_NAME: ${SERVER_NAME:-localhost}
+        SERVER_IP: ${SERVER_IP:-127.0.0.1}
+    container_name: corporate-chat-frontend
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/ssl:ro
+    depends_on:
+      - chat-backend
+    networks:
+      - corporate-network
+    environment:
+      - SERVER_NAME=${SERVER_NAME:-localhost}
+
+  chat-backend:
+    image: ${REGISTRY_IMAGE:-corp-chat}/backend:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: ChatBackend/Dockerfile
+      network: host
+    container_name: corporate-chat-backend
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - /var/lib/corp-chat/db:/usr/local/tomcat/data
+      - /var/lib/corp-chat/logs:/usr/local/tomcat/logs
+      - ./certs:/usr/local/tomcat/conf/certs:ro
+    environment:
+      - TZ=Europe/Moscow
+      - CATALINA_OPTS=-XX:InitialRAMPercentage=50.0 -XX:MaxRAMPercentage=75.0
+      - SERVER_NAME=${SERVER_NAME:-localhost}
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    healthcheck:
+      test: [ "CMD-SHELL", "bash -c '</dev/tcp/localhost/8443' || exit 1" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    networks:
+      - corporate-network
+
+networks:
+  corporate-network:
+    driver: bridge

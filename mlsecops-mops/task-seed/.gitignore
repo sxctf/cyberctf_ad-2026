@@ -1,0 +1,8 @@
+wheels/
+wheels-train/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.env

@@ -1,0 +1,206 @@
+.mainHeaderContainer {
+  width: 100%;
+  min-width: 1080px;
+  margin: 0 auto;
+  border-bottom: 2px solid var(--color-black);
+}
+
+.headerContainer {
+  display: flex;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+  align-items: center;
+  padding: 10px 0px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: fit-content;
+  margin: 8px 0px;
+}
+
+.headerLogo {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  padding: 3px 4px;
+  font-size: 11px;
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-red);
+  font-family: "Golos Text", system-ui, sans-serif;
+}
+
+.headerTextContainer {
+}
+
+.headerText {
+  font-size: 12px;
+  color: var(--color-black);
+  font-family: "Golos Text", system-ui, sans-serif;
+}
+
+.headerSubText {
+  font-size: 12px;
+  color: var(--color-grey);
+  font-family: "Golos Text", system-ui, sans-serif;
+}
+
+.userHeaderPart {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notificationButton {
+  position: relative;
+  display: flex;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0px;
+  border: 1px solid var(--color-grey);
+  aspect-ratio: 1/1;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.unreadNotificationsNumberPreview {
+  text-align: center;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--color-red);
+
+  width: 16px;
+  aspect-ratio: 1/1;
+
+  color: var(--color-white);
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.userSymbols {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: 13px;
+  font-family: "Golos Text", sans-serif, system-ui;
+  font-weight: 700;
+}
+
+.profileTextBlock {
+  width: fit-content;
+  font-family: "Golos Text", sans-serif, system-ui;
+  white-space: nowrap;
+}
+
+.userNameText {
+  color: var(--color-black);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.userRole,
+.userLogin {
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.userLogin {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+}
+
+.logoutButton {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0px 8px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.logoutButtonText {
+  color: var(--color-black);
+  font-family: "Golos Text", sans-serif, system-ui;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navbar {
+  display: flex;
+  width: 70%;
+  min-width: 1080px;
+  margin: 0 auto;
+  margin-bottom: -2px;
+}
+
+.navbarItem {
+  display: flex;
+  gap: 10px;
+  box-sizing: border-box;
+  margin-right: 20px;
+  padding: 10px 0px 10px;
+  cursor: pointer;
+
+  text-decoration: none;
+  font-family: "Golos Text", sans-serif, system-ui;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-grey);
+  border-bottom: 2px solid transparent;
+}
+
+.navbarItemActive {
+  color: var(--color-black);
+  border-bottom: 2px solid var(--color-red);
+}
+
+.unreadNotificationsNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 5px;
+  background-color: var(--color-red);
+
+  color: var(--color-white);
+  font-family: "Golos Text";
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.profileUsername {
+  font-family: "Golos Text";
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.profileUserRole {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}
+
+.profileUserDisplayName {
+  font-family: "IBMPlexMono";
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--color-grey);
+}

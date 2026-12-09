@@ -1,0 +1,62 @@
+# Host A: GitLab CE + MLflow. Secret: gitlab_root_password. FQDNs: stack.env.
+name: mlsecops-a
+
+x-dns: &dns
+  dns: ["10.10.10.8"]
+
+services:
+  gitlab:
+    # External base mirrored to Harbor (not docker.io on stand VMs).
+    image: "${GITLAB_CE_IMAGE:-registry.ctflab.local/mlops-stand/gitlab-ce:16.10.10-ce.0}"
+    hostname: "gitlab.${VM_A_FQDN}"
+    <<: *dns
+    shm_size: 256m
+    networks:
+      default:
+        aliases: ["gitlab.${VM_A_FQDN}"]
+    ports:
+      - "80:80"
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://${VM_A_FQDN}'
+        prometheus_monitoring['enable'] = false
+    secrets:
+      - gitlab_root_password
+    volumes:
+      - ./stack-data/gitlab/config:/etc/gitlab
+      - ./stack-data/gitlab/logs:/var/log/gitlab
+      - ./stack-data/gitlab/data:/var/opt/gitlab
+      - ./gitlab-entrypoint.sh:/mlsecops-gitlab-entrypoint.sh:ro
+    entrypoint: ["/bin/bash", "/mlsecops-gitlab-entrypoint.sh"]
+    restart: unless-stopped
+
+  mlflow:
+    image: "${MLFLOW_IMAGE:-registry.ctflab.local/mlops-stand/mlflow:v2.22.4}"
+    hostname: "mlflow.${VM_A_FQDN}"
+    <<: *dns
+    networks:
+      default:
+        aliases: ["mlflow.${VM_A_FQDN}"]
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --serve-artifacts
+      --artifacts-destination /mlflow/artifacts
+      --default-artifact-root mlflow-artifacts:/
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./stack-data/mlflow:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+secrets:
+  gitlab_root_password:
+    file: ./secrets/gitlab_root_password

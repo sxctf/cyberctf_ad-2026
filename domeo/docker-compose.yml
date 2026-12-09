@@ -1,0 +1,89 @@
+volumes:
+  shared_data:
+
+services:
+  auth:
+    image: ${REGISTRY_IMAGE:-domeo}/auth:${IMAGE_TAG:-latest}
+    build: ./services/auth
+    restart: unless-stopped
+    ports:
+      - "5001:5000"
+    environment:
+      - SECRET_KEY=password
+      - FLAG_AUTH=FLAG{flag_auth_service_flag}
+      - DATA_DIR=/data/auth
+    volumes:
+      - shared_data:/data
+    networks:
+      - ctf_internal
+
+  tournament:
+    image: ${REGISTRY_IMAGE:-domeo}/tournament:${IMAGE_TAG:-latest}
+    build: ./services/tournament
+    restart: unless-stopped
+    ports:
+      - "5002:5000"
+    environment:
+      - FLAG_TOURNAMENT=FLAG{flag_tournament_flag}
+      - AUTH_SERVICE_URL=http://auth:5000
+      - DATA_DIR=/data/tournament
+    volumes:
+      - shared_data:/data
+    networks:
+      - ctf_internal
+
+  studio:
+    image: ${REGISTRY_IMAGE:-domeo}/studio:${IMAGE_TAG:-latest}
+    build: ./services/studio
+    restart: unless-stopped
+    ports:
+      - "5003:5000"
+    environment:
+      - FLAG_STUDIO=FLAG{flag_studio_flag}
+      - AUTH_SERVICE_URL=http://auth:5000
+      - DATA_DIR=/data/studio
+    volumes:
+      - shared_data:/data
+    networks:
+      - ctf_internal
+
+  mail:
+    image: ${REGISTRY_IMAGE:-domeo}/mail:${IMAGE_TAG:-latest}
+    build: ./services/mail
+    restart: unless-stopped
+    ports:
+      - "5006:5006"
+      - "2525:25"
+    environment:
+      - AUTH_SERVICE_URL=http://auth:5000
+      - DATA_DIR=/data/mail
+    volumes:
+      - shared_data:/data
+    networks:
+      - ctf_internal
+    depends_on:
+      - auth
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket; socket.create_connection(('localhost', 25), 3)\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web_dashboard:
+    image: ${REGISTRY_IMAGE:-domeo}/web_dashboard:${IMAGE_TAG:-latest}
+    build: ./services/web_dashboard
+    restart: unless-stopped
+    ports:
+      - "5004:5000"
+    environment:
+      - FLAG_DASHBOARD=FLAG{flag_dashboard_flag}
+      - AUTH_SERVICE_URL=http://auth:5000
+      - DATA_DIR=/data/dashboard
+    volumes:
+      - shared_data:/data
+    networks:
+      - ctf_internal
+
+networks:
+  ctf_internal:
+    driver: bridge
