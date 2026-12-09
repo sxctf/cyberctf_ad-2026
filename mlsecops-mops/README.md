@@ -2,6 +2,16 @@
 
 Стенд: **GitLab** (репо + CI) + **MLflow** (tracking + model registry) + **sklearn-пайплайн** (TF-IDF + LogisticRegression) + **FastAPI predictor**.
 
+- **Runtime:** `src/`, `serve/`, `data/`, `Dockerfile.*`, `ctf/stack/compose.host-*.yml`
+- **task-seed/:** дерево для team GitLab (`src/`, `data/`, `ci/`, `.gitlab-ci.yml`) — без checker и без `serve/`
+
+Двуххостовый стенд:
+
+```bash
+docker compose -f ctf/stack/compose.host-a.yml up -d   # GitLab + MLflow
+docker compose -f ctf/stack/compose.host-b.yml up -d   # predictor + runner
+```
+
 ## Требования
 
 - Docker и Docker Compose
